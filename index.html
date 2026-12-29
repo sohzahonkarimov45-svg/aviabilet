@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0756b8">
+  <meta name="description" content="Aviabilet buyurtma qiling. Yo‘nalish va sanani yuboring, sizga mos reys va narxni topib beramiz.">
+  <title>Aviabilet buyurtma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--bg:#eef5fc;--ink:#102744;--muted:#5e7188;--card:#fff;--blue:#0756b8;--blue2:#0c72df;--yellow:#ffc629;--line:#d8e3ef;--shadow:0 18px 55px rgba(20,65,112,.12)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#d7eaff 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',system-ui,sans-serif}
+    a{color:inherit}
+    .wrap{width:min(100% - 32px,680px);margin:auto;padding:clamp(24px,6vw,56px) 0 36px}
+    .hero{position:relative;overflow:hidden;padding:clamp(24px,6vw,42px);border-radius:26px;background:linear-gradient(135deg,#06479c,#0878df);color:#fff;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid #ffffff55;border-radius:99px;background:#ffffff16;font-size:.8rem;font-weight:700;letter-spacing:.03em}
+    h1{max-width:520px;margin:18px 0 10px;font-size:clamp(2.25rem,9vw,3.8rem);line-height:1.02;letter-spacing:-.045em}
+    h1 span{color:var(--yellow)}
+    .intro{max-width:470px;margin:0;color:#e8f3ff;font-size:1.02rem}
+    .plane{position:absolute;right:22px;top:24px;font-size:clamp(3rem,12vw,5.5rem);opacity:.95;transform:rotate(-12deg)}
+    .phone{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:10px 14px;border-radius:12px;background:#ffffff18;text-decoration:none;font-weight:800}
+    .card{position:relative;margin-top:20px;padding:clamp(18px,5vw,30px);border:1px solid #fff;border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
+    h2{margin:0 0 5px;font-size:1.45rem;letter-spacing:-.02em}
+    .sub{margin:0 0 22px;color:var(--muted);font-size:.92rem}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:grid;gap:7px;min-width:0;font-size:.88rem;font-weight:700}
+    .full{grid-column:1/-1}
+    input,select{width:100%;min-width:0;min-height:50px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;color:var(--ink);font:500 1rem 'Golos Text',sans-serif;outline:none}
+    input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #0c72df20}
+    input::placeholder{color:#91a0b1}
+    button{grid-column:1/-1;min-height:54px;margin-top:4px;padding:14px 18px;border:0;border-radius:13px;background:var(--yellow);color:#142b47;font:800 1rem 'Golos Text',sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
+    button:hover{filter:brightness(.98);transform:translateY(-1px)}
+    button:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+    #status{min-height:0;margin:12px 0 0;color:var(--muted);font-size:.9rem}
+    .steps{display:grid;gap:13px;margin:18px 0 0;padding:0;list-style:none;counter-reset:step}
+    .steps li{display:flex;align-items:flex-start;gap:12px;color:var(--muted)}
+    .steps li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:#e6f1ff;color:var(--blue);font-weight:800}
+    footer{padding:20px 8px 0;text-align:center;color:var(--muted);font-size:.82rem}
+    @media(max-width:480px){.wrap{width:min(100% - 22px,680px);padding-top:16px}.hero{border-radius:20px}.plane{right:16px;top:18px;opacity:.55}form{grid-template-columns:1fr}.full{grid-column:auto}.card{border-radius:20px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">✈ AVIA BILET XIZMATI</div>
+      <div class="plane" aria-hidden="true">✈</div>
+      <h1>Qayerga <span>uchamiz?</span></h1>
+      <p class="intro">Yo‘nalish va sanani yuboring. Sizga mos reys, narx va bagaj shartlarini topib beramiz.</p>
+      <a class="phone" href="tel:+79912997858">☎ +7 991 299 78 58</a>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Chipta buyurtma qilish</h2>
+      <p class="sub">Ma’lumotlarni to‘ldiring — so‘rovingiz Telegram orqali yuboriladi.</p>
+      <form id="booking" novalidate>
+        <label>Qayerdan
+          <input name="from" autocomplete="off" value="Toshkent" placeholder="Masalan, Toshkent" required>
+        </label>
+        <label>Qayerga
+          <input name="to" autocomplete="off" placeholder="Masalan, Moskva" required>
+        </label>
+        <label>Uchish sanasi
+          <input name="date" type="date" required>
+        </label>
+        <label>Yo‘lovchilar soni
+          <select name="passengers"><option value="1">1 kishi</option><option value="2">2 kishi</option><option value="3">3 kishi</option><option value="4">4 kishi</option><option value="5 va undan ko‘p">5 va undan ko‘p</option></select>
+        </label>
+        <label class="full">Ismingiz
+          <input name="name" autocomplete="name" placeholder="Ism va familiya" required>
+        </label>
+        <label class="full">Telefon raqamingiz
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" required>
+        </label>
+        <button type="submit">Telegram orqali buyurtma berish&nbsp; →</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="steps-title">
+      <h2 id="steps-title">Bilet qanday olinadi?</h2>
+      <ol class="steps">
+        <li>So‘rov yuborasiz.</li>
+        <li>Reys, narx va bagaj shartlarini aytamiz.</li>
+        <li>Ma’qul bo‘lsa, chiptani rasmiylashtiramiz.</li>
+      </ol>
+    </section>
+    <footer>Aviachiptalar bo‘yicha ma’lumot va buyurtma</footer>
+  </main>
+  <script>
+    // Buyurtma qabul qiladigan Telegram akkaunt nomi (@ belgisiz).
+    const TELEGRAM_USERNAME = 'aviakassarusuz';
+    const form = document.getElementById('booking');
+    const dateInput = form.elements.date;
+    const today = new Date();
+    dateInput.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
+
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      if(!form.reportValidity()) return;
+      const data = new FormData(form);
+      const date = new Date(data.get('date') + 'T00:00:00');
+      const dateText = new Intl.DateTimeFormat('uz-UZ', {day:'numeric', month:'long', year:'numeric'}).format(date);
+      const message = [
+        'Assalomu alaykum! Aviabilet buyurtma qilmoqchiman.',
+        'Qayerdan: ' + data.get('from'),
+        'Qayerga: ' + data.get('to'),
+        'Uchish sanasi: ' + dateText,
+        'Yo‘lovchilar: ' + data.get('passengers'),
+        'Ism: ' + data.get('name'),
+        'Telefon: ' + data.get('phone')
+      ].join('\n');
+      const url = 'https://t.me/' + TELEGRAM_USERNAME + '?text=' + encodeURIComponent(message);
+      document.getElementById('status').textContent = 'Telegram ochilmoqda. Xabarni tekshirib, yuborish tugmasini bosing.';
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>
